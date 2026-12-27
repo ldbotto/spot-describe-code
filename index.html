@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spot, Describe, Code: a birth defects skills lab</title>
+<meta name="claude:search" content="A skills lab for health workers who recognise, code and report birth defects, adapted in 2027 by the International Center on Birth Defects (ICBD) from a 2020 quick reference handbook. Learners answer picture questions, point to features on drawings, name mystery conditions clue by clue, match syndromes, sort look-alike conditions, work through fictional case files, read limb radiographs, race through ICD-10 codes and track what they retain. Teal and pink page with hospital wristbands as progress bars. Also a quiz app, flashcards, spaced repetition and a workshop team quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#welcome">Spot, Describe, Code</a>
+  <nav class="scroll" aria-label="Main">
+    <a href="#home">Today</a><a href="#cases">Cases</a><a href="#drills">Drills</a><a href="#handbook">Handbook</a><a href="#progress">Progress</a><a href="#group">Group</a>
+  </nav>
+</header>
+<main id="app" tabindex="-1"><p class="wrap">Loading the handbook…</p></main>
+<footer>
+  <div class="hem"></div>
+  <div class="wrap">
+    <img class="logo" src="img/icbdsr-logo.png" width="500" height="120" alt="International Clearinghouse for Birth Defects Surveillance and Research">
+    <p>ICBD is the Study Center of the International Clearinghouse for Birth Defects Surveillance and Research (ICBDSR).</p>
+    <p><strong>Adapted by the International Center on Birth Defects (ICBD), 2027</strong>, from <em>Birth defects surveillance: quick reference handbook of selected congenital anomalies and infections</em>. Geneva: World Health Organization; 2020. Licence: <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/igo">CC BY-NC-SA 3.0 IGO</a>. This adaptation is shared under the same licence.</p>
+    <p>This is an adaptation of an original work by the World Health Organization (WHO). Views and opinions expressed in the adaptation are the sole responsibility of its authors and are not endorsed by WHO or CDC. Anatomical drawings: CDC/NCBDDD, from the handbook. Limb radiographs are schematic, drawn for this app. All cases are fictional. For training only, not for clinical decisions.</p>
+  </div>
+</footer>
+<dialog id="dlg" aria-label="Handbook card"></dialog>
+<script src="content-cards.js"></script>
+<script src="content-questions.js"></script>
+<script src="content-cases.js"></script>
+<script src="content-drills.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
