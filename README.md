@@ -4,7 +4,7 @@ A skills lab for health workers. Adapted by the International Center on Birth De
 
 ICBD is the Study Center of the International Clearinghouse for Birth Defects Surveillance and Research (ICBDSR).
 
-**Try it: https://ldbotto.github.io/spot-describe-code/** (test version)
+**Try it: https://spot.icbdcenter.org/** (test version)
 
 To run it on your own computer, open `index.html` in a browser. It needs no installation, and works offline (with a system font instead of the web font). Keep the folder together when you copy it.
 
