@@ -1,4 +1,4 @@
-/* Spot, Describe, Code: a birth defects skills lab. App logic. Content lives in the content-*.js files. */
+/* Spot, Describe, Code: a congenital conditions skills lab. App logic. Content lives in the content-*.js files. */
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const app = $('#app'), dlg = $('#dlg'), KEY = 'caseconfirmed.v1'; // the app's first name; changing it would lose saved progress
@@ -330,7 +330,7 @@ function codes() {
 function welcome() {
   const began = S.round || Object.keys(S.seen).length;
   const skill = (h, pic, t, d) => `<li><a class="tile" href="#${h}"><span class="th">${pic}</span><span><strong>${t}</strong><small>${d}</small></span></a></li>`;
-  show(`<section class="hero land"><div class="wrap"><div class="lead"><h1>Spot, Describe, Code <span>A birth defects skills lab</span></h1>
+  show(`<section class="hero land"><div class="wrap"><div class="lead"><h1>Spot, Describe, Code <span>A congenital conditions skills lab</span></h1>
   <p>Practice for health workers. Look closely, tell similar conditions apart, write a report that a reviewer can rely on, and choose the right code.</p>
   <div class="row"><a class="btn go" href="#home">${began ? 'Continue training' : 'Start training'}</a><a class="btn ghost" href="#drills">See the drills</a></div><p class="credit">Adapted by the International Center on Birth Defects (ICBD), 2027</p></div><div id="try"></div></div></section><div class="hem"></div>
   <div class="wrap"><h2>What a case needs from you</h2><ol class="grid skills">

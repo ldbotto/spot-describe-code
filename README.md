@@ -1,4 +1,4 @@
-# Spot, Describe, Code: a birth defects skills lab
+# Spot, Describe, Code: a congenital conditions skills lab
 
 A skills lab for health workers. Adapted by the International Center on Birth Defects (ICBD), 2027, from *Birth defects surveillance: quick reference handbook of selected congenital anomalies and infections* (WHO, 2020, CC BY-NC-SA 3.0 IGO).
 
