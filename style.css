@@ -19,7 +19,7 @@ img{max-width:100%;display:block}a{color:var(--teal-ink)}
 main:focus{outline:0}
 
 .top{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;display:flex;align-items:center;gap:8px 28px;padding:0 max(5vw,16px)}
-.brand{font:800 20px var(--disp);color:#fff;text-decoration:none;white-space:nowrap;padding:16px 0}
+.brand{font:800 20px var(--disp);color:#fff;text-decoration:none;white-space:nowrap;padding:14px 0}.brand img{height:32px;width:auto}
 nav{scrollbar-width:none;display:flex;gap:4px;margin-left:auto}
 nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:99px;font-weight:500;min-height:44px}
 nav a:hover{background:#ffffff22}nav a[aria-current]{background:#fff;color:#0c5a66;font-weight:700}
