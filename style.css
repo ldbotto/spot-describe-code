@@ -176,3 +176,5 @@ button.tile{width:100%;justify-content:flex-start;text-align:left;font-weight:40
 .land .lead>.credit{font-size:15px;color:#b9d9de;margin:24px 0 0}
 .logo{display:block;box-sizing:border-box;width:220px;max-width:100%;height:auto;margin-bottom:20px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{width:244px;background:#fff;border-radius:12px;padding:10px 12px}}:root[data-theme=dark] .logo{width:244px;background:#fff;border-radius:12px;padding:10px 12px}
+.land .lead>.link{margin-top:10px;font-size:15px}.land .lead>.done{margin:18px 0 0;font-size:16px;font-weight:700;color:#fff}
+.danger{border-color:var(--bad);background:var(--bad);color:light-dark(#fff,#2b0710)}.danger:hover{background:light-dark(#8f1f36,#ffb9c4)}

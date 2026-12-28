@@ -130,11 +130,22 @@ function cardBody(c, test) {
 const wireHid = r => $$('.hid', r).forEach(b => b.onclick = () => { b.parentNode.textContent = b.dataset.x; });
 function openCard(id) {
   const c = by(CARDS, id);
+  dlg.setAttribute('aria-label', 'Handbook card');
   dlg.innerHTML = `<div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><h2>${c.n}</h2><button id="dlg-x">Close</button></div>${cardBody(c)}`;
   $('#dlg-x').onclick = () => dlg.close(); dlg.showModal(); dlg.scrollTop = 0;
 }
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-card]'); if (b) openCard(b.dataset.card); });
+
+/* ---------- reset all ---------- */
+const used = () => JSON.stringify({ ...S, find: '' }) !== JSON.stringify(fresh());
+function askReset(after) {
+  dlg.setAttribute('aria-label', 'Reset all');
+  dlg.innerHTML = `<h2>Reset all?</h2><p>This erases your points, learned questions, drill and case results, milestones, and any round or group quiz in progress on this device. It cannot be undone.</p><p>To keep a copy, first copy your code on the <a href="#progress">Progress page</a>.</p><div class="row"><button id="keep" autofocus>Keep my progress</button><button class="danger" id="reset-yes">Reset all</button></div>`;
+  $('#keep').onclick = $('a', dlg).onclick = () => dlg.close();
+  $('#reset-yes').onclick = () => { S = fresh(); save(); dlg.close(); after(); };
+  dlg.showModal();
+}
 
 /* ---------- question component ---------- */
 const context = Q => { const x = Q.cx || [by(CARDS, Q.card).n, CTX[Q.card]]; return `<p class="ctx"><b>${x[0]}</b> ${x[1]}</p>`; };
@@ -327,17 +338,18 @@ function codes() {
 }
 
 /* ---------- landing page ---------- */
-function welcome() {
-  const began = S.round || Object.keys(S.seen).length;
+function welcome(wiped) {
+  const began = used();
   const skill = (h, pic, t, d) => `<li><a class="tile" href="#${h}"><span class="th">${pic}</span><span><strong>${t}</strong><small>${d}</small></span></a></li>`;
   show(`<section class="hero land"><div class="wrap"><div class="lead"><h1>Spot, Describe, Code <span>A congenital conditions skills lab</span></h1>
   <p>Practice for health workers. Look closely, tell similar conditions apart, write a report that a reviewer can rely on, and choose the right code.</p>
-  <div class="row"><a class="btn go" href="#home">${began ? 'Continue training' : 'Start training'}</a><a class="btn ghost" href="#drills">See the drills</a></div><p class="credit">Adapted by the International Center on Birth Defects (ICBD), 2027</p></div><div id="try"></div></div></section><div class="hem"></div>
+  <div class="row"><a class="btn go" href="#home">${began ? 'Continue training' : 'Start training'}</a><a class="btn ghost" href="#drills">See the drills</a></div>${began ? '<button class="link" id="reset">Reset all</button>' : wiped ? '<p class="done" id="wiped" tabindex="-1">Everything has been reset.</p>' : ''}<p class="credit">Adapted by the International Center on Birth Defects (ICBD), 2027</p></div><div id="try"></div></div></section><div class="hem"></div>
   <div class="wrap"><h2>What a case needs from you</h2><ol class="grid skills">
     ${skill('point', img('tape'), 'Spot it', 'Find the telling feature on a drawing')}${skill('drills', img('tev'), 'Tell it apart', 'Sort findings between look-alike conditions')}
     ${skill('cases', limb(['d3'], { plain: true }), 'Describe it', 'Build a report from a fictional case file')}${skill('codes', '<b>Q79.3</b>', 'Code it', 'Match ICD-10 codes, and know what not to code')}</ol>
   <div class="two" style="margin-top:44px"><section><h2>How to use it</h2><p>Five minutes a day is enough. Answer first, say how sure you are, then read the explanation. Questions come back days later, when recalling them does the most good.</p><p>There are ${QUESTIONS.length} questions, ${CARDS.length} study cards and ${CASES.length} case files, in ${UNITS.length} units that run from neural tube defects to syndromes and congenital infections. For a workshop, use the <a href="#group">group quiz</a>.</p></section>
   <section><h2>About this adaptation</h2><p>Adapted in 2027 by the <strong>International Center on Birth Defects (ICBD)</strong> from <em>Birth defects surveillance: quick reference handbook of selected congenital anomalies and infections</em> (World Health Organization, 2020).</p><p>ICBD is the Study Center of the International Clearinghouse for Birth Defects Surveillance and Research (ICBDSR).</p><p>Every question and card gives its handbook page. Use this app for training, not for clinical decisions.</p></section></div></div>`, '');
+  if (began) $('#reset').onclick = () => askReset(() => { welcome(true); $('#wiped').focus(); });
   // a gentle picture in plain words: visitors to this page may have no medical training
   const T = { ...by(SPOTS, 'ear'), q: 'One feature of this newborn is unusual. Tap where you see it.', why: 'The outer ear is small and some of its parts are missing. This is called microtia. It can go with hearing loss, so the baby’s hearing should be tested early.' };
   pointAt($('#try'), T, { lead: 'Try one', done: (ok, one, fb) => { fb.innerHTML = `<div class="fb"><h3 class="${ok ? 'yes' : 'no'}">${ok ? 'That is it' : 'It is in the ring'}</h3><p>${T.why}</p><a class="btn go" href="#point">Point to eight more</a></div>`; } });
@@ -489,11 +501,11 @@ function progress() {
   <section><h2>Can you trust your confidence?</h2>${bar('“I’m sure”', sp, sn)}${bar('“I think so”', up, un)}<p class="dim">${say}</p></section></div>
   ${weak.length ? `<h2>Worth another look</h2><div class="grid" style="margin-bottom:36px">${weak.map(x => cardTile(x.k)).join('')}</div>` : ''}
   <h2>Milestones</h2><ul class="mile">${MILES.map(m => `<li class="${S.miles['_' + m[0]] ? 'got' : ''}"><strong>${m[1]}</strong><span class="small">${S.miles['_' + m[0]] ? 'Reached. ' : ''}${m[2]}</span></li>`).join('')}</ul>
-  <h2 style="margin-top:36px">Move or back up progress</h2><p>Progress is kept in this browser only. Copy the code to carry it to another device.</p><textarea id="bk" rows="3" aria-label="Progress code" placeholder="Paste a progress code here to restore it"></textarea><div class="row" style="margin-top:12px"><button id="cp">Copy my code</button><button id="rs">Restore from code</button><button id="wipe" class="link">Erase my progress</button></div><p id="msg" aria-live="polite" style="margin-top:12px"></p>`);
+  <h2 style="margin-top:36px">Move or back up progress</h2><p>Progress is kept in this browser only. Copy the code to carry it to another device.</p><textarea id="bk" rows="3" aria-label="Progress code" placeholder="Paste a progress code here to restore it"></textarea><div class="row" style="margin-top:12px"><button id="cp">Copy my code</button><button id="rs">Restore from code</button><button id="wipe" class="link">Reset all</button></div><p id="msg" aria-live="polite" style="margin-top:12px"></p>`);
   const msg = t => { $('#msg').textContent = t; };
   $('#cp').onclick = async () => { const t = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); $('#bk').value = t; try { await navigator.clipboard.writeText(t); msg('Code copied.'); } catch (e) { $('#bk').select(); msg('Copying was blocked. Select the code above and copy it.'); } };
   $('#rs').onclick = () => { let d = null; try { d = clean(JSON.parse(decodeURIComponent(escape(atob($('#bk').value.trim()))))); } catch (e) { d = null; } if (!d) return msg('That code is not complete. Copy it again from the other device.'); S = sane(d); save(); progress(); $('#msg').textContent = 'Progress restored.'; };
-  let sureWipe = false; $('#wipe').onclick = e => { if (!sureWipe) { sureWipe = true; e.target.textContent = 'Tap again to erase everything'; return; } S = fresh(); save(); progress(); $('#msg').textContent = 'Progress erased.'; };
+  $('#wipe').onclick = () => askReset(() => { progress(); msg('Everything has been reset.'); $('#wipe').focus(); });
 }
 /* a pasted code is outside data: keep only known keys and plain numbers */
 function sane(d) {
